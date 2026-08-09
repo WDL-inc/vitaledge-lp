@@ -135,6 +135,10 @@
     font-feature-settings: "palt" 1;       /* Japanese proportional */
     -webkit-font-smoothing: antialiased;
   }
+  /* Hide AIO Boost's client-side related-links widget while keeping JSON-LD. */
+  [data-mh-related-block] {
+    display: none !important;
+  }
   /* Sticky header offset — anchor links land below the header */
   [id] {
     scroll-margin-top: 5rem;
