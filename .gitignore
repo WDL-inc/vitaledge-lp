@@ -8,6 +8,10 @@ dev/CLAUDE.md
 dev/AGENTS.md
 collection-guide.md
 
+# Internal legal drafts (keep outside this public repository)
+docs/legal/
+scripts/generate_legal_docs.py
+
 # Internal research & design process
 reference/
 outputs/
@@ -19,6 +23,9 @@ notes/
 # macOS
 .DS_Store
 *.pem
+
+# Microsoft Office lock files
+~$*.docx
 
 # Nested git backup
 dev/.git_backup/
