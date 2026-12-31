@@ -4,6 +4,8 @@ import { Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { faqs } from "@/data/lp";
+import { withHomepageFaqSchema } from "@/lib/faq-schema";
 
 // Japanese + Latin UI font — loaded via next/font for self-hosting & zero layout shift.
 // The variable CSS props are injected at runtime via className on <html>.
@@ -71,9 +73,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const requestHeaders = await headers();
-  const aioBoostLdJson = await getAioBoostLdJson(
-    requestHeaders.get("x-vitaledge-pathname") ?? "/"
-  );
+  const pathname = normalizePathname(requestHeaders.get("x-vitaledge-pathname"));
+  const remoteLdJson = await getAioBoostLdJson(pathname);
+  // Preserve the existing three-question schema coverage while deriving every
+  // answer from the visible FAQ. Do not let stale remote data override it.
+  const aioBoostLdJson =
+    pathname === "/" ? withHomepageFaqSchema(remoteLdJson, faqs.slice(0, 3)) : remoteLdJson;
 
   return (
     <html
